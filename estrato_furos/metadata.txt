@@ -1,0 +1,25 @@
+[general]
+name=Estrato: furos e poços
+qgisMinimumVersion=3.22
+description=Carrega furos e poços de um CSV em UTM SIRGAS 2000, calcula a carga hidráulica e o gradiente por três poços.
+about=Provedor de Processing (Caixa de Ferramentas, grupo "Estrato: furos e poços") para quem trabalha com sondagens e poços de monitoramento no Brasil.
+    Carregar furos e poços de CSV: lê um CSV com nome, E, N, fuso, hemisfério, cota da boca, profundidade do nível d'água e data, e cria uma camada de pontos em SIRGAS 2000 / UTM do fuso certo (EPSG 31978 a 31985 no hemisfério sul, 31972 a 31976 no norte). Calcula a carga hidráulica (cota da boca menos a profundidade do NA). Se o CSV mistura fusos, reprojeta para o fuso da maioria. Avisa no log sobre campanhas misturadas, poço sem cota da boca (sem nivelamento), poços repetidos e linhas ignoradas.
+    Gradiente hidráulico por três poços: a partir de três poços de uma camada com o campo da carga, calcula o gradiente (m/m), o azimute do fluxo (da carga maior para a menor) e cria uma seta com o sentido do fluxo.
+    Apoio ao cálculo: não substitui a norma nem o responsável técnico. Guia para o mapa potenciométrico: https://estratoperfis.com.br/guias/como-fazer-mapa-potenciometrico . Calculadora de gradiente e velocidade de fluxo: https://estratoperfis.com.br/ferramentas/gradiente-hidraulico-e-velocidade-de-fluxo
+version=0.1.0
+author=Estrato Perfis
+email=contato@estratoperfis.com.br
+
+hasProcessingProvider=yes
+changelog=0.1.0 (2026-11-14)
+    - Primeira versão: carregar furos e poços de CSV (UTM SIRGAS 2000), carga hidráulica, gradiente por três poços e avisos de qualidade.
+
+tags=hidrogeologia, geotecnia, sondagem, poço de monitoramento, SIRGAS 2000, UTM, potenciométrico, gradiente hidráulico, Brasil
+homepage=https://estratoperfis.com.br
+tracker=https://github.com/estrato-perfis/qgis-estrato-furos/issues
+repository=https://github.com/estrato-perfis/qgis-estrato-furos
+category=Analysis
+icon=icon.png
+experimental=True
+deprecated=False
+server=False
