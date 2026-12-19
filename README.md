@@ -6,6 +6,8 @@ Plugin do QGIS para quem trabalha com sondagens e poços de monitoramento no Bra
 
 Do [Estrato Perfis](https://estratoperfis.com.br): perfis de sondagem SPT, poços de monitoramento e seções geológicas 2D.
 
+Instale pelo QGIS: Complementos → Gerenciar e Instalar Complementos → procure "Estrato" (marque a opção de mostrar os experimentais). Página no repositório oficial: [plugins.qgis.org/plugins/estrato_furos](https://plugins.qgis.org/plugins/estrato_furos/). Para citar: [DOI 10.5281/zenodo.24248219](https://doi.org/10.5281/zenodo.24248219).
+
 ## O que faz
 
 ### 1. Carregar furos e poços de CSV (UTM SIRGAS 2000)
