@@ -1,84 +1,108 @@
 # Estrato: furos e poços (plugin do QGIS)
 
-Plugin do QGIS para quem trabalha com sondagens e poços de monitoramento no Brasil. Ele é um **provedor de Processing**: os algoritmos aparecem na Caixa de Ferramentas, no grupo **Estrato: furos e poços**, e funcionam também no modelador gráfico e no `qgis_process`.
+[English](README.en.md) · [Español](README.es.md)
 
-> Apoio ao cálculo. Não substitui a norma nem o responsável técnico. Plugin experimental, versão 0.1.0.
+Da planilha de furos e poços ao **mapa potenciométrico**, à **linha da seção** e ao **DXF**, dentro do QGIS. Para quem trabalha com sondagem, poços de monitoramento e hidrogeologia.
+
+![Mapa potenciométrico com dados fictícios](imagens/mapa.png)
 
 Do [Estrato Perfis](https://estratoperfis.com.br): perfis de sondagem SPT, poços de monitoramento e seções geológicas 2D.
 
-Instale pelo QGIS: Complementos → Gerenciar e Instalar Complementos → procure "Estrato" (marque a opção de mostrar os experimentais). Página no repositório oficial: [plugins.qgis.org/plugins/estrato_furos](https://plugins.qgis.org/plugins/estrato_furos/). Para citar: [DOI 10.5281/zenodo.24248219](https://doi.org/10.5281/zenodo.24248219).
+> Apoio ao cálculo. Não substitui a norma nem o responsável técnico. Os dados das imagens são fictícios.
+
+[Página no repositório oficial do QGIS](https://plugins.qgis.org/plugins/estrato_furos/) · Para citar: [DOI 10.5281/zenodo.24248218](https://doi.org/10.5281/zenodo.24248218)
+
+## Comece em um minuto
+
+1. No QGIS, abra **Complementos → Gerenciar e instalar complementos**, procure **Estrato: furos e poços** e instale.
+2. Clique no botão do Estrato na barra e em **Abrir o exemplo (dados fictícios)**. O mapa da imagem aparece pronto.
+3. Para os seus dados, use **Salvar a planilha-modelo**, preencha e abra com **Carregar furos e poços**.
+
+As funções também ficam em **Complementos → Estrato: furos e poços** e na Caixa de Ferramentas de Processamento, e servem no modelador e no `qgis_process`. Funciona no QGIS 3 (a partir do 3.22) e no QGIS 4, sem instalar mais nada. Nenhum dado sai do seu computador.
 
 ## O que faz
 
-### 1. Carregar furos e poços de CSV (UTM SIRGAS 2000)
+### 1. Carregar furos e poços
 
-Lê um CSV e cria uma camada de pontos em **SIRGAS 2000 / UTM do fuso** certo (EPSG 31978 a 31985 para 18S a 25S; 31972 a 31976 para 18N a 22N). Calcula a **carga hidráulica** = cota da boca − profundidade do nível d'água.
-
-Colunas (a ordem não importa; acentos e maiúsculas são ignorados):
+Abre CSV, Excel (`.xlsx`, `.xls`) ou LibreOffice (`.ods`) e cria os pontos em **SIRGAS 2000 / UTM**, já com rótulo. Calcula a **carga hidráulica**: cota menos profundidade do nível d'água (NA).
 
 | Coluna | Obrigatória | Observação |
 |---|---|---|
-| `nome` | sim | também vale `poço`, `furo`, `id` |
-| `E` | sim | metros (UTM) |
-| `N` | sim | metros (UTM) |
-| `fuso` | sim | 1 a 60; pode vir com o hemisfério, como `22S` |
-| `hemisfério` | não | `S` ou `N`. Sem ela, assume S e avisa |
-| `cota_boca` | não | metros |
-| `prof_na` | não | profundidade do NA, em metros, medida da boca |
-| `data` | não | `AAAA-MM-DD` ou `DD/MM/AAAA` |
+| `nome` | sim | também `furo`, `poço`, `código`, `id` |
+| `E`, `N` | sim* | metros, UTM |
+| `fuso` | sim* | `22`, `22S`, `22J` ou o meridiano central (`-51`). Sem a coluna, escolha o fuso na tela |
+| `latitude`, `longitude` | * | no lugar de E, N e fuso. Graus decimais ou `27°35'48,8"S` |
+| `hemisfério` | não | `S` ou `N`. Sem ele, assume S e avisa |
+| `cota` | não | cota da boca, em metros. Se houver `cota do topo do tubo`, a carga usa ela |
+| `NA` | não | profundidade do nível d'água, em metros |
+| `profundidade` | não | do furo, em metros |
+| `data` | não | da medição: `DD/MM/AAAA` ou `AAAA-MM-DD` |
 
-O separador pode ser vírgula ou ponto e vírgula (o plugin detecta), e o decimal pode ser vírgula ou ponto. O arquivo pode estar em UTF-8 ou em Windows-1252 (Excel brasileiro). Um CSV de exemplo, com 4 poços fictícios, está em `exemplos/pocos-ficticios.csv`.
+A ordem não importa. Acentos, maiúsculas e a unidade no nome ("Cota (m)") são ignorados, e o cabeçalho pode vir depois de um título. As outras colunas vão junto na camada.
 
-**Fusos misturados:** o plugin reprojeta tudo para o fuso da maioria e avisa.
+**Arquivos do Estrato Perfis:** o CSV do Mapa dos Pontos e os da campanha de monitoramento abrem sem mudar nada. No do Mapa dos Pontos, a data é a do furo e o NA pode ser inicial ou final: não é uma campanha de medição, e o plugin lembra disso.
 
-**Avisos no log** (painel "Registro" do Processing):
+O registro mostra **quais colunas o plugin entendeu** e quais ficaram fora da conta. Nomes parecidos também servem, como `Cota do furo`, `NA final` e `Prof. do poço`. Uma linha para cada medição.
 
-- campanhas misturadas (datas de medição diferentes);
-- poço com NA mas sem cota da boca (sem nivelamento): a carga não é calculada;
-- poços repetidos (mesmo nome e mesma data);
-- linhas ignoradas (número inválido, fuso fora do intervalo, E/N fora do intervalo UTM);
-- hemisfério que parece trocado (N muito alto no hemisfério norte, por exemplo).
+**O que é duvidoso vira aviso**, no registro e no campo `aviso` da camada, e **carga duvidosa não é calculada**:
 
-### 2. Gradiente hidráulico por três poços
+- cota 0,00 (costuma ser campo não preenchido), NA mais fundo que o furo, topo do tubo faltando em um poço, coluna de NA que parece ser cota, fase livre sem a carga corrigida, `1.105` que pode ser 1,105 ou 1105;
+- E e N trocados, fusos misturados, ponto longe dos outros, coordenada em SAD 69 ou outro datum (não é convertida), posição que discorda da latitude e longitude;
+- poço repetido, poço que muda de cota ou de lugar, campanhas misturadas, datas em dúvida e linhas ignoradas.
 
-A partir de uma camada de pontos com o campo da carga, ajusta um plano pelas **três** cargas e entrega:
+### 2. Mapa potenciométrico
 
-- o **gradiente** (m/m), também em %;
-- o **azimute do fluxo** (graus a partir do norte, sentido horário, da carga maior para a menor) e o ponto cardeal;
-- uma **seta** (camada de linha) a partir do centro do triângulo, apontando o sentido do fluxo.
+De uma vez:
 
-Como usar: selecione exatamente 3 poços na camada e marque "Somente feições selecionadas" (ou use uma camada com só 3 pontos). A camada precisa estar em coordenadas projetadas, em metros. Poços alinhados ou coincidentes são recusados (o plano fica instável). Os três devem ser da **mesma campanha**: se o campo `data` mostrar datas diferentes, o algoritmo avisa.
+- **isolinhas** da carga, com o valor escrito, por triangulação. Respeitam o valor de cada poço e **não passam do contorno dos poços**: nada é extrapolado;
+- **setas cinzas**: gradiente e sentido do fluxo em cada triângulo de poços vizinhos;
+- **seta laranja**: plano médio por todos os poços (mínimos quadrados), com o R², que diz se um gradiente só representa a área. Com R² abaixo de 0,7 ela não é desenhada.
 
-## Instalação
+Se a camada tem mais de uma campanha, escreva a data ou o período. Poços marcados como excluídos ficam de fora. Poços no mesmo lugar com cargas diferentes (multinível) são recusados, com a explicação.
 
-Após a publicação no repositório oficial: *Complementos → Gerenciar e Instalar Complementos*, marque "Mostrar também os complementos experimentais" em *Configurações*, procure **Estrato: furos e poços** e instale.
+### 3. Gradiente hidráulico por três poços
 
-Instalação manual: baixe o ZIP (`dist/`), e em *Complementos → Gerenciar e Instalar Complementos → Instalar a partir do ZIP*, escolha o arquivo. Requer QGIS 3.22 ou mais novo.
+Selecione 3 poços e receba o gradiente (m/m), o azimute do fluxo e a seta. Poços quase alinhados são recusados, datas diferentes geram aviso, e o registro diz quando 1 cm de erro na leitura já muda o sentido do fluxo.
+
+### 4. Furos na linha da seção
+
+Desenhe a linha da seção e receba, para cada furo, a **distância** ao longo da linha, o **afastamento** e o **lado**, mais uma página com o desenho dos furos na cota certa, o NA e a tabela. A mesma seção também sai em **DXF**. O desenho não interpreta as camadas.
+
+![Furos na linha da seção com dados fictícios](imagens/secao.png)
+
+### 5. DXF para CAD
+
+Furos na coordenada real, com nome, cota, NA, carga e profundidade, e as isolinhas com a carga no Z. Cada coisa em uma camada, para ligar e desligar no CAD. Furos sem cota ficam em uma camada separada, para não estragar a superfície. Formato DXF R12.
+
+## Limites
+
+- A camada do **Carregar** sai em SIRGAS 2000 / UTM, fusos 18S a 25S e 18N a 22N. As outras funções aceitam camadas de qualquer lugar.
+- A triangulação é linear. Rios, drenos, paredes e bombeamento não entram na conta: o traçado final é de quem interpreta.
+- O mapa aceita até 3.000 poços por vez.
 
 ## Para ir além
 
-- Do poço ao mapa de isolinhas: guia [Como fazer um mapa potenciométrico](https://estratoperfis.com.br/guias/como-fazer-mapa-potenciometrico).
-- Gradiente e velocidade de fluxo (com K e porosidade efetiva): [calculadora gratuita](https://estratoperfis.com.br/ferramentas/gradiente-hidraulico-e-velocidade-de-fluxo).
+- Guia: [como fazer um mapa potenciométrico](https://estratoperfis.com.br/guias/como-fazer-mapa-potenciometrico).
+- Velocidade do fluxo com K e porosidade efetiva: [calculadora gratuita](https://estratoperfis.com.br/ferramentas/gradiente-hidraulico-e-velocidade-de-fluxo).
 
 ## Desenvolvimento
 
-O núcleo de cálculo é Python puro (`estrato_furos/nucleo/`), testado sem o QGIS:
+O cálculo é Python puro (`estrato_furos/nucleo/`), testado sem o QGIS:
 
 ```bash
 python -m pip install pytest
 python -m pytest tests
 ```
 
-Teste dentro do QGIS, sem interface (ajuste o caminho do QGIS se preciso):
+Dentro do QGIS, sem interface (o mesmo arquivo roda no QGIS 3 e no 4):
 
 ```powershell
-$env:QT_QPA_PLATFORM = "offscreen"
 & "C:\Program Files\QGIS 3.40.15\bin\python-qgis-ltr.bat" tests\teste_qgis.py
 ```
 
-Gerar o ZIP para o plugins.qgis.org: `python scripts/empacotar.py` (cria `dist/estrato_furos-<versão>.zip`).
-
-Os arquivos `utm.py` e `hidraulica.py` do núcleo são cópias da biblioteca [geotecnia-br](https://github.com/estrato-perfis/geotecnia-br) (MIT). O teste `test_nucleo_igual_a_biblioteca` confere se continuam iguais.
+- `python scripts/empacotar.py` gera o ZIP para a loja, em `dist/`.
+- `python scripts/textos.py` mostra o que falta traduzir. As traduções são os JSON de `estrato_furos/traducoes/` e as páginas de `estrato_furos/ajuda/`.
+- `utm.py` e `hidraulica.py` são cópias da biblioteca [geotecnia-br](https://github.com/estrato-perfis/geotecnia-br) (MIT). Um teste confere se continuam iguais.
 
 ## Licença
 

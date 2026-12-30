@@ -1,0 +1,19 @@
+<p>Produces in one go the hydraulic head <b>contours</b> with the value written, the <b>flow arrows</b> in each triangle of wells and the <b>mean gradient</b> of the area.</p>
+<h3>How to use</h3>
+<p>Choose the layer created by "Load boreholes and wells" and run. If it has more than one monitoring round, enter the date in <b>Monitoring round</b>. To use only some wells, select them and check "Selected features only".</p>
+<h3>How it is calculated</h3>
+<ul>
+<li><b>Contours:</b> the wells are joined into triangles and the head is linearly interpolated between them, as in the hand method. The lines honour the value measured at each well and <b>do not go beyond the outline of the wells</b>: nothing is extrapolated.</li>
+<li><b>Grey arrows:</b> gradient and flow direction on the plane of each three neighbouring wells. Very flat triangles get no arrow.</li>
+<li><b>Orange arrow:</b> mean plane through all wells (least squares). The R² in the log tells whether a single gradient represents the area well.</li>
+</ul>
+<p>With R² below 0.7 the orange arrow is not drawn: a single gradient does not represent the area. Azimuths refer to grid north.</p>
+<h3>Caution</h3>
+<ul>
+<li>Use the <b>head</b>, not the depth to water.</li>
+<li>Use wells from the <b>same aquifer</b> and the <b>same monitoring round</b>. Wells at the same place with different heads are rejected.</li>
+<li>"Smooth the contours" only improves the drawing: the line no longer passes through the exact point.</li>
+<li>Rivers, drains, walls and pumping change the flow and are not included in the calculation. The final drawing belongs to whoever interprets it.</li>
+</ul>
+<p>Guide: <a href="/guias/como-fazer-mapa-potenciometrico">how to make a potentiometric map</a>. Flow velocity with K and porosity: <a href="/ferramentas/gradiente-hidraulico-e-velocidade-de-fluxo">free calculator</a>.</p>
+<p><i>A calculation aid: it does not replace the professional in charge. From <a href="/">Estrato Perfis</a>.</i></p>

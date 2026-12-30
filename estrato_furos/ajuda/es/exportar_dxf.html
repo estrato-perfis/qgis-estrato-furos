@@ -1,0 +1,11 @@
+<p>Graba un <b>DXF</b> que se abre en AutoCAD y en otros CAD, con los sondeos en su coordenada real, en metros, y los textos al lado: nombre, cota, NA, carga y profundidad.</p>
+<h3>Cómo usar</h3>
+<ul>
+<li>Elija la capa de los sondeos. Si no elige textos, salen los que existan entre cota, NA, carga y profundidad.</li>
+<li>En <b>Capas de líneas</b>, marque las isolíneas, las flechas o la línea de sección para incluirlas. Las isolíneas van con la carga en la Z y el valor escrito.</li>
+<li><b>Altura del texto:</b> en metros del terreno. A escala 1:1000, 2 m salen con 2 mm en el papel.</li>
+</ul>
+<h3>Cómo sale</h3>
+<p>Cada tipo de texto queda en una capa propia (SONDEOS, SONDEOS_NOMBRE, SONDEOS_COTA y así sucesivamente), para encender y apagar en el CAD. El formato es DXF R12. En el CAD, use la unidad metro y "Zoom, Extensión" para encontrar el dibujo.</p>
+<p>Con la cota de la boca en la Z, los sondeos sin cota o con 0,00 van a la capa SONDEOS_SIN_COTA: apáguela antes de generar una superficie.</p>
+<p><i>De <a href="/">Estrato Perfis</a>.</i></p>

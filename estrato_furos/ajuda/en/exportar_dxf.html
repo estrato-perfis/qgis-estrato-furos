@@ -1,0 +1,11 @@
+<p>Writes a <b>DXF</b> that opens in AutoCAD and other CAD programs, with the boreholes at their real coordinates, in metres, and the texts next to them: name, elevation, WL, head and depth.</p>
+<h3>How to use</h3>
+<ul>
+<li>Choose the borehole layer. If you choose no texts, those that exist among elevation, WL, head and depth are written.</li>
+<li>Under <b>Line layers</b>, check the contours, the arrows or the cross-section line to include them. Contours go with the head in Z and the value written.</li>
+<li><b>Text height:</b> in ground metres. At 1:1000 scale, 2 m plots as 2 mm on paper.</li>
+</ul>
+<h3>What you get</h3>
+<p>Each kind of text goes to its own layer (BOREHOLES, BOREHOLES_NAME, BOREHOLES_ELEVATION and so on), to switch on and off in CAD. The format is DXF R12. In CAD, use metres as the unit and "Zoom, Extents" to find the drawing.</p>
+<p>With the collar elevation in Z, boreholes with no elevation or with 0.00 go to layer BOREHOLES_NO_ELEVATION: turn it off before building a surface.</p>
+<p><i>From <a href="/">Estrato Perfis</a>.</i></p>

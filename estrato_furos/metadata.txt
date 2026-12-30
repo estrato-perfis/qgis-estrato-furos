@@ -1,25 +1,48 @@
 [general]
 name=Estrato: furos e poços
 qgisMinimumVersion=3.22
-description=Carrega furos e poços de um CSV em UTM SIRGAS 2000, calcula a carga hidráulica e o gradiente por três poços.
-about=Provedor de Processing (Caixa de Ferramentas, grupo "Estrato: furos e poços") para quem trabalha com sondagens e poços de monitoramento no Brasil.
-    Carregar furos e poços de CSV: lê um CSV com nome, E, N, fuso, hemisfério, cota da boca, profundidade do nível d'água e data, e cria uma camada de pontos em SIRGAS 2000 / UTM do fuso certo (EPSG 31978 a 31985 no hemisfério sul, 31972 a 31976 no norte). Calcula a carga hidráulica (cota da boca menos a profundidade do NA). Se o CSV mistura fusos, reprojeta para o fuso da maioria. Avisa no log sobre campanhas misturadas, poço sem cota da boca (sem nivelamento), poços repetidos e linhas ignoradas.
-    Gradiente hidráulico por três poços: a partir de três poços de uma camada com o campo da carga, calcula o gradiente (m/m), o azimute do fluxo (da carga maior para a menor) e cria uma seta com o sentido do fluxo.
-    Apoio ao cálculo: não substitui a norma nem o responsável técnico. Guia para o mapa potenciométrico: https://estratoperfis.com.br/guias/como-fazer-mapa-potenciometrico . Calculadora de gradiente e velocidade de fluxo: https://estratoperfis.com.br/ferramentas/gradiente-hidraulico-e-velocidade-de-fluxo
-version=0.1.0
+qgisMaximumVersion=4.99
+description=Planilha de furos e poços vira mapa potenciométrico, seção e DXF. Boreholes and wells: from spreadsheet to potentiometric map (contours, flow arrows, gradient), section line and CAD.
+about=Para quem trabalha com sondagem, poços de monitoramento e hidrogeologia. Aparece na Caixa de Ferramentas de Processamento, no menu Complementos e em um botão da barra. Interface em português, inglês e espanhol.
+    1) Carregar furos e poços: abre CSV, Excel ou LibreOffice, com UTM ou latitude e longitude, cria os pontos em SIRGAS 2000 / UTM e calcula a carga hidráulica. Avisa sobre fuso misturado, E e N trocados, cota zero, outro datum, poço repetido, datas em dúvida e campanhas misturadas. Carga duvidosa não é calculada.
+    2) Mapa potenciométrico: isolinhas com o valor escrito, sem extrapolar para fora dos poços, setas do fluxo em cada triângulo de poços e gradiente médio com R².
+    3) Gradiente hidráulico por três poços, com a seta do fluxo.
+    4) Furos na linha da seção: distância, afastamento, lado e um desenho dos furos na cota certa, também em DXF.
+    5) DXF para CAD, com nome, cota, nível d'água, carga e isolinhas, uma camada para cada coisa.
+    Tem um exemplo com dados fictícios em um clique. Não precisa instalar mais nada. Não envia dados: tudo roda no seu computador.
+    Apoio ao cálculo: não substitui a norma nem o responsável técnico. Do Estrato Perfis: https://estratoperfis.com.br
+    -
+    ENGLISH. For boreholes, monitoring wells and hydrogeology. Available in the Processing Toolbox, the Plugins menu and a toolbar button. Interface in Portuguese, English and Spanish.
+    1) Load boreholes and wells from CSV, Excel or LibreOffice (UTM or latitude/longitude) into SIRGAS 2000 / UTM points and compute hydraulic head, with data-quality warnings. The output CRS covers Brazil and neighbouring areas (UTM zones 18S to 25S and 18N to 22N).
+    2) Potentiometric map: labelled head contours that never extrapolate beyond the wells, a flow arrow for each triangle of wells, and the mean gradient with R². Works with any point layer, anywhere.
+    3) Three-point hydraulic gradient with a flow arrow.
+    4) Boreholes along a section line: distance, offset, side and a simple drawing at true elevation, also as DXF.
+    5) DXF export for CAD, with names, elevation, water level, head and contours on separate layers.
+    One-click example with fictitious data. No extra dependencies. No data leaves your computer.
+version=1.0.0
 author=Estrato Perfis
 email=contato@estratoperfis.com.br
 
 hasProcessingProvider=yes
-changelog=0.1.0 (2026-11-14)
+changelog=1.0.0 (2026-12-29)
+    - Novo: mapa potenciométrico em um passo, com isolinhas, setas do fluxo e gradiente médio.
+    - Novo: furos na linha da seção, com distância, afastamento e desenho (página e DXF).
+    - Novo: DXF para CAD com os textos e as isolinhas.
+    - Carregar: abre Excel e LibreOffice, latitude e longitude, planilha sem a coluna do fuso e os CSV do Estrato Perfis. Leva junto as outras colunas e diz quais entendeu.
+    - Carregar: cota 0,00 agora avisa e não vira carga hidráulica (há uma caixa para dizer que ela é valor medido). Data, NA ou cota ilegível não descarta mais o ponto.
+    - Camadas já saem com rótulo e cor. Menu, botão na barra, exemplo em um clique e planilha-modelo.
+    - Camada em graus ou no Mercator da web: a conta é feita em UTM.
+    - Em inglês e espanhol. Funciona no QGIS 3 (a partir do 3.22) e no QGIS 4. Deixa de ser experimental.
+    - EN: potentiometric map, boreholes on a section line, DXF export, Excel input, English and Spanish, QGIS 4 support.
+    0.1.0 (2026-11-14)
     - Primeira versão: carregar furos e poços de CSV (UTM SIRGAS 2000), carga hidráulica, gradiente por três poços e avisos de qualidade.
 
-tags=hidrogeologia, geotecnia, sondagem, poço de monitoramento, SIRGAS 2000, UTM, potenciométrico, gradiente hidráulico, Brasil
-homepage=https://estratoperfis.com.br
+tags=hidrogeologia, geotecnia, sondagem, SPT, poço de monitoramento, SIRGAS 2000, UTM, mapa potenciométrico, gradiente hidráulico, Brasil, borehole, well, groundwater, hydrogeology, potentiometric, contour, hydraulic gradient, cross section, DXF, pozo, sondeo
+homepage=https://github.com/estrato-perfis/qgis-estrato-furos#readme
 tracker=https://github.com/estrato-perfis/qgis-estrato-furos/issues
 repository=https://github.com/estrato-perfis/qgis-estrato-furos
 category=Analysis
 icon=icon.png
-experimental=True
+experimental=False
 deprecated=False
 server=False

@@ -1,7 +1,7 @@
 {
   "title": "Estrato: furos e poços (plugin do QGIS)",
   "upload_type": "software",
-  "description": "<p>Plugin do QGIS (provedor de Processing) para quem trabalha com sondagens e poços de monitoramento no Brasil: carrega furos e poços de um CSV em UTM SIRGAS 2000, calcula a carga hidráulica (cota da boca menos a profundidade do nível d'água) e o gradiente hidráulico por três poços, com avisos de qualidade. Apoio ao cálculo: não substitui a norma técnica nem o responsável técnico.</p>",
+  "description": "<p>Plugin do QGIS para quem trabalha com sondagens e poços de monitoramento: abre furos e poços de CSV ou Excel em UTM SIRGAS 2000, calcula a carga hidráulica com avisos de qualidade, desenha o mapa potenciométrico (isolinhas, setas de fluxo e gradiente médio), calcula o gradiente por três poços, projeta os furos na linha de uma seção e exporta para DXF. Em português, inglês e espanhol. Apoio ao cálculo: não substitui a norma técnica nem o responsável técnico.</p>",
   "creators": [
     {
       "name": "Estrato Perfis"
@@ -16,7 +16,10 @@
     "poço de monitoramento",
     "SIRGAS 2000",
     "UTM",
-    "gradiente hidráulico"
+    "gradiente hidráulico",
+    "mapa potenciométrico",
+    "seção geológica",
+    "DXF"
   ],
   "language": "por",
   "access_right": "open",

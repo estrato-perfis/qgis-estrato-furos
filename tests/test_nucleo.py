@@ -9,7 +9,7 @@ sys.path.insert(0, str(RAIZ))
 
 from estrato_furos.nucleo import csv_pocos, fluxo, hidraulica, utm  # noqa: E402
 
-CSV_BOM = (RAIZ / "exemplos" / "pocos-ficticios.csv").read_text(encoding="utf-8")
+CSV_BOM = (RAIZ / "estrato_furos" / "exemplos" / "pocos-ficticios.csv").read_text(encoding="utf-8")
 
 
 def test_csv_exemplo_ponto_e_virgula_e_virgula_decimal():

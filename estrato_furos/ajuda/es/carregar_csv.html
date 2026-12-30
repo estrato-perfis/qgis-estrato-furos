@@ -1,0 +1,19 @@
+<p>Abre la planilla de sondeos o pozos (CSV, Excel o LibreOffice) y crea los puntos en el lugar correcto, en <b>SIRGAS 2000 / UTM</b>. Con la cota y la profundidad del nivel de agua (NA), calcula la <b>carga hidráulica</b>: cota menos profundidad del nivel de agua.</p>
+<h3>Columnas</h3>
+<p>Solo el nombre y la posición son obligatorios. El orden no importa, y se ignoran los acentos, las mayúsculas y la unidad en el nombre, como "Cota (m)". Los encabezados en portugués también sirven.</p>
+<ul>
+<li><b>nombre</b> (o pozo, sondeo)</li>
+<li><b>este</b>, <b>norte</b> y <b>huso</b>; o <b>latitud</b> y <b>longitud</b>, en grados decimales o en grados, minutos y segundos. Sin la columna del huso, elíjalo en la lista</li>
+<li><b>hemisferio</b> (S o N; sin él, se asume S y se avisa)</li>
+<li><b>cota</b> de boca y <b>nivel de agua</b> (profundidad), en metros. Si hay <b>toc</b> (cota del tope del tubo), la carga usa esa cota</li>
+<li><b>profundidad</b> del sondeo y <b>fecha</b> de medición</li>
+</ul>
+<p>Las demás columnas del archivo pasan a la capa. El registro muestra qué columnas reconoció el complemento y cuáles quedaron fuera del cálculo: <b>revise esa línea</b>.</p>
+<p>Fechas: día/mes/año o AAAA-MM-DD. Si el archivo prueba que el mes va delante, se leen así, con aviso. Una fila por cada medición.</p>
+<p>Unidades: metros. Una columna en pies, pulgadas, centímetros o milímetros, con la unidad en el nombre o en la fila debajo del encabezado, se convierte. Si el nombre de la columna dice desde dónde se midió el agua ("bajo el terreno" o "tope del tubo"), el cálculo usa la cota de ese punto.</p>
+<h3>Archivos de Estrato Perfis</h3>
+<p>El CSV del Mapa de Puntos y los de la campaña de monitoreo se abren sin cambiar nada. En el del Mapa de Puntos, la fecha es la del sondeo y el nivel de agua puede ser inicial o final: no es una campaña de medición.</p>
+<h3>Qué avisa</h3>
+<p>Cota 0,00 (suele ser un campo sin completar, y la carga no se calcula), E y N invertidos, husos mezclados (reproyecta todo al de la mayoría), hemisferio extraño, posición que no coincide con la latitud y longitud, pozo repetido, campañas mezcladas, nivel de agua más profundo que el sondeo, fase libre sin la carga corregida, tope del tubo faltante en un pozo, coordenadas en SAD 69 u otro datum y filas ignoradas. Una carga dudosa no se calcula. El campo <b>aviso</b> de la capa repite lo que vale para cada punto.</p>
+<p>Paso siguiente: "Mapa potenciométrico". Guía: <a href="/guias/como-fazer-mapa-potenciometrico">cómo hacer un mapa potenciométrico</a>.</p>
+<p><i>Apoyo al cálculo: no sustituye la norma ni al profesional responsable. De <a href="/">Estrato Perfis</a>.</i></p>

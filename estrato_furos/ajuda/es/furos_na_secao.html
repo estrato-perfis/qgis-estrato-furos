@@ -1,0 +1,16 @@
+<p>Proyecta los sondeos sobre la línea de una sección y da, para cada uno, la <b>distancia</b> desde el inicio de la línea, el <b>desplazamiento</b> hasta ella y el <b>lado</b>. Entrega además una página con el <b>dibujo</b> de los sondeos en la cota correcta, el nivel de agua y la tabla, lista para imprimir. Si quiere, graba la misma sección en <b>DXF</b>.</p>
+<h3>Cómo usar</h3>
+<ol>
+<li>Dibuje la línea de sección en una capa de líneas. La distancia se cuenta desde el primer punto dibujado. La línea puede tener quiebres.</li>
+<li>Elija la capa de los sondeos, la de la línea y hasta qué desplazamiento un sondeo entra en la sección.</li>
+</ol>
+<p>Con varias líneas, sale una sección por cada una. Si el nombre de la sección es del tipo A-B o A-A', las letras aparecen en los extremos del dibujo.</p>
+<p><b>DXF:</b> X es la distancia en la línea e Y es la cota multiplicada por la exageración vertical, igual en todas las secciones. Con varias secciones, cada una empieza en una X escrita al pie. Con exageración 1, Y es la propia cota.</p>
+<h3>Cuidados</h3>
+<ul>
+<li>Izquierda y derecha son las de quien camina desde el inicio hacia el final de la línea.</li>
+<li>Un sondeo más allá de los extremos de la línea no entra, y el complemento avisa.</li>
+<li>Un sondeo sin cota, o con cota 0,00 entre otras, queda en la tabla y fuera del dibujo.</li>
+<li>La línea discontinua solo une las bocas de los sondeos: no es el terreno medido. El dibujo <b>no interpreta las capas</b>.</li>
+</ul>
+<p><i>Apoyo al trabajo: no sustituye al profesional responsable. De <a href="/">Estrato Perfis</a>.</i></p>

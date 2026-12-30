@@ -1,0 +1,19 @@
+<p>Faz de uma vez as <b>isolinhas</b> da carga hidráulica com o valor escrito, as <b>setas do fluxo</b> em cada triângulo de poços e o <b>gradiente médio</b> da área.</p>
+<h3>Como usar</h3>
+<p>Escolha a camada criada por "Carregar furos e poços" e execute. Se ela tem mais de uma campanha, escreva a data em <b>Campanha</b>. Para usar só alguns poços, selecione-os e marque "Somente feições selecionadas".</p>
+<h3>Como a conta é feita</h3>
+<ul>
+<li><b>Isolinhas:</b> os poços são ligados em triângulos e a carga é interpolada em linha reta entre eles, como no método feito à mão. As linhas respeitam o valor medido em cada poço e <b>não passam do contorno dos poços</b>: nada é extrapolado.</li>
+<li><b>Setas cinzas:</b> gradiente e sentido do fluxo no plano de cada três poços vizinhos. Triângulos muito achatados ficam sem seta.</li>
+<li><b>Seta laranja:</b> plano médio por todos os poços (mínimos quadrados). O R² no registro diz se um gradiente só representa bem a área.</li>
+</ul>
+<p>Com R² abaixo de 0,7 a seta laranja não é desenhada: um gradiente só não representa a área. O azimute é o da quadrícula do mapa (norte da quadrícula).</p>
+<h3>Cuidados</h3>
+<ul>
+<li>Use a <b>carga</b>, e não a profundidade da água.</li>
+<li>Use poços do <b>mesmo aquífero</b> e da <b>mesma campanha</b>. Poços no mesmo lugar com cargas diferentes são recusados.</li>
+<li>"Arredondar as isolinhas" só melhora o desenho: a linha deixa de passar pelo ponto exato.</li>
+<li>Rios, drenos, paredes e bombeamento mudam o fluxo e não entram na conta. O traçado final é de quem interpreta.</li>
+</ul>
+<p>Guia: <a href="/guias/como-fazer-mapa-potenciometrico">como fazer um mapa potenciométrico</a>. Velocidade do fluxo com K e porosidade: <a href="/ferramentas/gradiente-hidraulico-e-velocidade-de-fluxo">calculadora gratuita</a>.</p>
+<p><i>Apoio ao cálculo: não substitui o responsável técnico. Do <a href="/">Estrato Perfis</a>.</i></p>

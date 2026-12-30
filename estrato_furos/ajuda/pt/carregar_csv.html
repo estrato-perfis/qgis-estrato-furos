@@ -1,0 +1,19 @@
+<p>Abre a planilha de furos ou poços (CSV, Excel ou LibreOffice) e cria os pontos no lugar certo, em <b>SIRGAS 2000 / UTM</b>. Com a cota e a profundidade do nível d'água (NA), calcula a <b>carga hidráulica</b>: cota menos profundidade do NA.</p>
+<h3>Colunas</h3>
+<p>Só o nome e a posição são obrigatórios. A ordem não importa, e acentos, maiúsculas e a unidade no nome, como "Cota (m)", são ignorados.</p>
+<ul>
+<li><b>nome</b> (ou furo, poço, código)</li>
+<li><b>E</b>, <b>N</b> e <b>fuso</b>; ou <b>latitude</b> e <b>longitude</b>, em graus decimais ou em graus, minutos e segundos. Sem a coluna do fuso, escolha-o na lista</li>
+<li><b>hemisfério</b> (S ou N; sem ele, assume S e avisa)</li>
+<li><b>cota</b> da boca e <b>NA</b>, em metros. Se houver a <b>cota do topo do tubo</b>, a carga usa essa cota</li>
+<li><b>profundidade</b> do furo e <b>data</b> da medição</li>
+</ul>
+<p>As outras colunas do arquivo vão junto na camada. O registro mostra quais colunas o plugin entendeu e quais ficaram fora da conta: <b>confira essa linha</b>.</p>
+<p>Datas: dia/mês/ano ou AAAA-MM-DD. Uma linha para cada medição.</p>
+<p>Unidades: metros. Coluna em pés, polegadas, centímetros ou milímetros, com a unidade no nome ou na linha de baixo do cabeçalho, é convertida. Se o nome da coluna diz de onde o NA foi medido ("abaixo do terreno" ou "topo do tubo"), a conta usa a cota desse ponto.</p>
+<h3>Arquivos do Estrato Perfis</h3>
+<p>O CSV do Mapa dos Pontos e os da campanha de monitoramento abrem sem mudar nada. No do Mapa dos Pontos, a data é a do furo e o NA pode ser inicial ou final: não é uma campanha de medição.</p>
+<h3>O que ele avisa</h3>
+<p>Cota 0,00 (costuma ser campo não preenchido, e a carga não é calculada), E e N trocados, fusos misturados (reprojeta tudo para o da maioria), hemisfério estranho, posição que discorda da latitude e longitude, poço repetido, campanhas misturadas, NA mais fundo que o furo, fase livre sem a carga corrigida, topo do tubo faltando em um poço, coordenada em SAD 69 ou outro datum e linhas ignoradas. Carga duvidosa não é calculada. O campo <b>aviso</b> da camada repete o que vale para cada ponto.</p>
+<p>Passo seguinte: "Mapa potenciométrico". Guia: <a href="/guias/como-fazer-mapa-potenciometrico">como fazer um mapa potenciométrico</a>.</p>
+<p><i>Apoio ao cálculo: não substitui a norma nem o responsável técnico. Do <a href="/">Estrato Perfis</a>.</i></p>

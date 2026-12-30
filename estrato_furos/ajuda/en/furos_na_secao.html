@@ -1,0 +1,16 @@
+<p>Projects the boreholes onto a cross-section line and gives, for each one, the <b>distance</b> from the start of the line, the <b>offset</b> from it and the <b>side</b>. It also delivers a page with the <b>drawing</b> of the boreholes at the correct elevation, the water level and the table, ready to print. Optionally, it saves the same cross-section as <b>DXF</b>.</p>
+<h3>How to use</h3>
+<ol>
+<li>Draw the cross-section line in a line layer. Distance counts from the first point drawn. The line may have bends.</li>
+<li>Choose the borehole layer, the line layer and the maximum offset for a borehole to enter the cross-section.</li>
+</ol>
+<p>With several lines, one cross-section is produced for each. If the section name looks like A-B or A-A', the letters appear at the ends of the drawing.</p>
+<p><b>DXF:</b> X is the distance along the line and Y is the elevation times the vertical exaggeration, the same for all sections. With several sections, each one starts at an X written below it. With exaggeration 1, Y is the elevation itself.</p>
+<h3>Caution</h3>
+<ul>
+<li>Left and right are as seen by someone walking from the start to the end of the line.</li>
+<li>A borehole beyond the ends of the line is not included, and the plugin warns you.</li>
+<li>A borehole without elevation, or with elevation 0.00 among others, stays in the table and out of the drawing.</li>
+<li>The dashed line only joins the borehole collars: it is not the surveyed ground. The drawing <b>does not interpret the layers</b>.</li>
+</ul>
+<p><i>A work aid: it does not replace the professional in charge. From <a href="/">Estrato Perfis</a>.</i></p>

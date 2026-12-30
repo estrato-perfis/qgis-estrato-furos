@@ -1,0 +1,19 @@
+<p>Genera de una vez las <b>isolíneas</b> de carga hidráulica con el valor escrito, las <b>flechas de flujo</b> en cada triángulo de pozos y el <b>gradiente medio</b> del área.</p>
+<h3>Cómo usar</h3>
+<p>Elija la capa creada por "Cargar sondeos y pozos" y ejecute. Si tiene más de una campaña, escriba la fecha en <b>Campaña</b>. Para usar solo algunos pozos, selecciónelos y marque "Objetos seleccionados solamente".</p>
+<h3>Cómo se hace el cálculo</h3>
+<ul>
+<li><b>Isolíneas:</b> los pozos se unen en triángulos y la carga se interpola linealmente entre ellos, como en el método manual. Las líneas respetan el valor medido en cada pozo y <b>no pasan del contorno de los pozos</b>: no se extrapola nada.</li>
+<li><b>Flechas grises:</b> gradiente y dirección del flujo en el plano de cada tres pozos vecinos. Los triángulos muy achatados quedan sin flecha.</li>
+<li><b>Flecha naranja:</b> plano medio por todos los pozos (mínimos cuadrados). El R² en el registro indica si un solo gradiente representa bien el área.</li>
+</ul>
+<p>Con R² menor que 0,7 la flecha naranja no se dibuja: un solo gradiente no representa el área. El azimut es el de la cuadrícula del mapa (norte de cuadrícula).</p>
+<h3>Cuidados</h3>
+<ul>
+<li>Use la <b>carga</b>, y no la profundidad del agua.</li>
+<li>Use pozos del <b>mismo acuífero</b> y de la <b>misma campaña</b>. Los pozos en el mismo lugar con cargas distintas se rechazan.</li>
+<li>"Suavizar las isolíneas" solo mejora el dibujo: la línea deja de pasar por el punto exacto.</li>
+<li>Ríos, drenes, barreras y bombeo cambian el flujo y no entran en el cálculo. El trazado final es de quien interpreta.</li>
+</ul>
+<p>Guía: <a href="/guias/como-fazer-mapa-potenciometrico">cómo hacer un mapa potenciométrico</a>. Velocidad del flujo con K y porosidad: <a href="/ferramentas/gradiente-hidraulico-e-velocidade-de-fluxo">calculadora gratuita</a>.</p>
+<p><i>Apoyo al cálculo: no sustituye al profesional responsable. De <a href="/">Estrato Perfis</a>.</i></p>

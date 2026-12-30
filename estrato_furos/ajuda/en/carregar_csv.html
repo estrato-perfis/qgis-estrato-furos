@@ -1,0 +1,19 @@
+<p>Opens the borehole or well spreadsheet (CSV, Excel or LibreOffice) and creates the points in the right place, in <b>SIRGAS 2000 / UTM</b>. With the elevation and the depth to water level (WL), it calculates the <b>hydraulic head</b>: elevation minus depth to water.</p>
+<h3>Columns</h3>
+<p>Only the name and the position are required. Order does not matter, and accents, capitals and a unit in the name, such as "Elevation (m)", are ignored. The Portuguese headers also work.</p>
+<ul>
+<li><b>name</b> (or well, borehole, hole_id, well_id)</li>
+<li><b>easting</b>, <b>northing</b> and <b>zone</b>; or <b>latitude</b> and <b>longitude</b>, in decimal degrees or in degrees, minutes and seconds. Without the zone column, choose it from the list</li>
+<li><b>hemisphere</b> (S or N; without it, S is assumed and you are warned)</li>
+<li>collar <b>elevation</b> and <b>depth to water</b>, in metres. If there is a <b>toc</b> (top of casing elevation), the head uses that elevation</li>
+<li><b>total depth</b> of the borehole and measurement <b>date</b></li>
+</ul>
+<p>The other columns in the file are carried into the layer. The log shows which columns were recognised and which were left out of the calculation: <b>check that line</b>.</p>
+<p>Dates are read as <b>day/month/year</b> or YYYY-MM-DD. A file that clearly has the month first is read that way, with a warning. One row for each measurement.</p>
+<p>Units: metres. A column in feet, inches, centimetres or millimetres, with the unit in its name or in a row below the header, is converted. If the column name says where the depth to water was measured from (<i>bgs</i>, <i>btoc</i>), the elevation of that point is used.</p>
+<h3>Estrato Perfis files</h3>
+<p>The Point Map CSV and the monitoring round CSVs open without any change. In the Point Map file, the date is that of the borehole and the water level may be initial or final: it is not a monitoring round.</p>
+<h3>What it warns about</h3>
+<p>Elevation 0.00 (usually a field not filled in, and the head is not calculated), swapped E and N, mixed UTM zones (everything is reprojected to the majority zone), odd hemisphere, position that disagrees with latitude and longitude, repeated well, mixed monitoring rounds, water level deeper than the borehole, free product without a corrected head, top of casing missing in one well, coordinates in SAD 69 or another datum and ignored rows. A doubtful head is not computed. The <b>warning</b> field of the layer (stored as "aviso") repeats what applies to each point.</p>
+<p>Next step: "Potentiometric map". Guide: <a href="/guias/como-fazer-mapa-potenciometrico">how to make a potentiometric map</a>.</p>
+<p><i>A calculation aid: it does not replace the standard or the professional in charge. From <a href="/">Estrato Perfis</a>.</i></p>

@@ -1,0 +1,11 @@
+<p>Grava um <b>DXF</b> que abre no AutoCAD e nos outros CAD, com os furos na coordenada real, em metros, e os textos ao lado: nome, cota, NA, carga e profundidade.</p>
+<h3>Como usar</h3>
+<ul>
+<li>Escolha a camada dos furos. Sem escolher textos, saem os que existirem entre cota, NA, carga e profundidade.</li>
+<li>Em <b>Camadas de linha</b>, marque as isolinhas, as setas ou a linha da seção para levar junto. As isolinhas vão com a carga no Z e o valor escrito.</li>
+<li><b>Altura do texto:</b> em metros do terreno. Na escala 1:1000, 2 m saem com 2 mm no papel.</li>
+</ul>
+<h3>Como sai</h3>
+<p>Cada tipo de texto fica em uma camada própria (FUROS, FUROS_NOME, FUROS_COTA_BOCA e assim por diante), para ligar e desligar no CAD. O formato é o DXF R12. No CAD, use a unidade metro e "Zoom, Extensão" para achar o desenho.</p>
+<p>Com "Pôr a cota da boca no Z", os furos sem cota ou com cota 0,00 vão para a camada FUROS_SEM_COTA: desligue-a antes de gerar superfície.</p>
+<p><i>Do <a href="/">Estrato Perfis</a>.</i></p>

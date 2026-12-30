@@ -1,0 +1,4 @@
+﻿name,easting,northing,zone,hemisphere,elevation,depth to water,total depth,date
+EXAMPLE-01,741816.18,6944710.16,22,S,12.40,2.10,10.45,2026-03-10
+EXAMPLE-02,741916.18,6944715.20,22,S,12.10,2.00,8.45,2026-03-10
+EXAMPLE-03,741820.40,6944812.75,22,S,12.60,,9.45,

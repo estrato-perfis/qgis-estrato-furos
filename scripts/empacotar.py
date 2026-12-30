@@ -2,7 +2,7 @@
 
     python scripts/empacotar.py
 
-O ZIP tem uma única pasta (estrato_furos/) com o plugin, README.md e LICENSE, e nenhum __pycache__.
+O ZIP tem uma única pasta (estrato_furos/) com o plugin, os README e a LICENSE, e nenhum __pycache__.
 """
 import configparser
 import sys
@@ -11,6 +11,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 PLUGIN = RAIZ / "estrato_furos"
+LEIAMES = ("README.md", "README.en.md", "README.es.md")
+IMAGENS = "https://raw.githubusercontent.com/estrato-perfis/qgis-estrato-furos/main/imagens/"
 
 
 def main():
@@ -25,10 +27,11 @@ def main():
     with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
         for p in arquivos:
             z.write(p, Path("estrato_furos") / p.relative_to(PLUGIN))
-        for extra in ("README.md", "LICENSE"):
-            if (RAIZ / extra).exists():
-                z.write(RAIZ / extra, Path("estrato_furos") / extra)
-    print(f"Gerado: {destino} ({destino.stat().st_size} bytes, {len(arquivos) + 2} arquivos)")
+        z.write(RAIZ / "LICENSE", "estrato_furos/LICENSE")
+        for nome in LEIAMES:  # no ZIP não vão as imagens: os README apontam para as do GitHub
+            texto = (RAIZ / nome).read_text(encoding="utf-8").replace("](imagens/", f"]({IMAGENS}")
+            z.writestr(f"estrato_furos/{nome}", texto)
+    print(f"Gerado: {destino} ({destino.stat().st_size} bytes, {len(arquivos) + 1 + len(LEIAMES)} arquivos)")
 
 
 if __name__ == "__main__":
