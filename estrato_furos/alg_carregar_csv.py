@@ -57,9 +57,9 @@ class CarregarCsvAlgorithm(Algoritmo):
             options=[_("Detectar sozinho"), _("Ponto e vírgula ( ; )"), _("Vírgula ( , )"), _("Tabulação")], defaultValue=0)
         aba = QgsProcessingParameterString(self.ABA, _("Aba da planilha (vazio: a primeira que tiver as colunas)"), optional=True)
         for p in (separador, aba):
-            p.setFlags(p.flags() | QgsProcessingParameterDefinition.FlagAdvanced)
+            p.setFlags(p.flags() | QgsProcessingParameterDefinition.Flag.FlagAdvanced)
             self.addParameter(p)
-        self.addParameter(QgsProcessingParameterFeatureSink(self.SAIDA, _("Furos e poços"), type=QgsProcessing.TypeVectorPoint))
+        self.addParameter(QgsProcessingParameterFeatureSink(self.SAIDA, _("Furos e poços"), type=QgsProcessing.SourceType.TypeVectorPoint))
 
     @staticmethod
     def campos():
@@ -105,7 +105,7 @@ class CarregarCsvAlgorithm(Algoritmo):
             raise QgsProcessingException(_("O QGIS não conhece o EPSG:{epsg}.", epsg=resultado.epsg))
         campos = self.campos()
         self._juntar_extras(campos, resultado.extras)
-        sink, destino = self.parameterAsSink(parameters, self.SAIDA, context, campos, QgsWkbTypes.Point, crs)
+        sink, destino = self.parameterAsSink(parameters, self.SAIDA, context, campos, QgsWkbTypes.Type.Point, crs)
         if sink is None:
             raise QgsProcessingException(self.invalidSinkError(parameters, self.SAIDA))
 
@@ -119,7 +119,7 @@ class CarregarCsvAlgorithm(Algoritmo):
                 p.cota_ref, p.prof_total, _data(p.data_furo), p.tipo_na, int(p.excluido), "; ".join(dict.fromkeys(p.notas)) or None,
                 *[None if v == "" else v for v in p.extras[:MAX_EXTRAS]],
             ])
-            sink.addFeature(f, QgsFeatureSink.FastInsert)
+            sink.addFeature(f, QgsFeatureSink.Flag.FastInsert)
 
         secos = [p.nome for p in resultado.pocos if p.seco]
         if secos:

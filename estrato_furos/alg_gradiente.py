@@ -43,20 +43,20 @@ class GradienteTresPocosAlgorithm(Algoritmo):
         return _("Gradiente hidráulico por três poços")
 
     def initAlgorithm(self, config=None):  # noqa: N802
-        self.addParameter(QgsProcessingParameterFeatureSource(self.ENTRADA, _("Camada de poços (pontos)"), [QgsProcessing.TypeVectorPoint]))
+        self.addParameter(QgsProcessingParameterFeatureSource(self.ENTRADA, _("Camada de poços (pontos)"), [QgsProcessing.SourceType.TypeVectorPoint]))
         self.addParameter(QgsProcessingParameterField(
             self.CAMPO_CARGA, _("Campo da carga hidráulica (m)"), parentLayerParameterName=self.ENTRADA,
-            type=QgsProcessingParameterField.Numeric, defaultValue="carga_hidraulica"))
+            type=QgsProcessingParameterField.DataType.Numeric, defaultValue="carga_hidraulica"))
         self.addParameter(QgsProcessingParameterField(
             self.CAMPO_NOME, _("Campo do nome do poço"), parentLayerParameterName=self.ENTRADA,
-            type=QgsProcessingParameterField.Any, defaultValue="nome", optional=True))
+            type=QgsProcessingParameterField.DataType.Any, defaultValue="nome", optional=True))
         self.addParameter(QgsProcessingParameterField(
             self.CAMPO_DATA, _("Campo da data da medição (para avisar de campanhas misturadas)"),
-            parentLayerParameterName=self.ENTRADA, type=QgsProcessingParameterField.Any, defaultValue="data", optional=True))
+            parentLayerParameterName=self.ENTRADA, type=QgsProcessingParameterField.DataType.Any, defaultValue="data", optional=True))
         self.addParameter(QgsProcessingParameterNumber(
             self.COMPRIMENTO, _("Comprimento da seta em metros (0 = automático)"),
-            type=QgsProcessingParameterNumber.Double, defaultValue=0.0, minValue=0.0))
-        self.addParameter(QgsProcessingParameterFeatureSink(self.SAIDA, _("Seta do sentido do fluxo"), type=QgsProcessing.TypeVectorLine))
+            type=QgsProcessingParameterNumber.Type.Double, defaultValue=0.0, minValue=0.0))
+        self.addParameter(QgsProcessingParameterFeatureSink(self.SAIDA, _("Seta do sentido do fluxo"), type=QgsProcessing.SourceType.TypeVectorLine))
         self.addOutput(QgsProcessingOutputNumber(self.GRADIENTE, _("Gradiente hidráulico (m/m)")))
         self.addOutput(QgsProcessingOutputNumber(self.AZIMUTE, _("Azimute do fluxo (graus)")))
         self.addOutput(QgsProcessingOutputString(self.SENTIDO, _("Sentido do fluxo")))
@@ -125,7 +125,7 @@ class GradienteTresPocosAlgorithm(Algoritmo):
             raise QgsProcessingException(_("Os três poços estão alinhados ou quase alinhados (ou dois coincidem): o plano fica instável. Use poços que formem um triângulo bem aberto."))
 
         cargas = [p[2] for p in pontos]
-        sink, destino = self.parameterAsSink(parameters, self.SAIDA, context, self.campos(), QgsWkbTypes.LineString, crs)
+        sink, destino = self.parameterAsSink(parameters, self.SAIDA, context, self.campos(), QgsWkbTypes.Type.LineString, crs)
         if sink is None:
             raise QgsProcessingException(self.invalidSinkError(parameters, self.SAIDA))
 
@@ -140,7 +140,7 @@ class GradienteTresPocosAlgorithm(Algoritmo):
             f.setGeometry(QgsGeometry.fromPolylineXY([QgsPointXY(x, y) for x, y in vertices]))
             sentido = f"{_(r['cardeal'])} ({azimute:.0f}°)"
             f.setAttributes([r["gradiente"], azimute, sentido, ", ".join(nomes), max(cargas), min(cargas)])
-            sink.addFeature(f, QgsFeatureSink.FastInsert)
+            sink.addFeature(f, QgsFeatureSink.Flag.FastInsert)
 
         resumo = _("Poços: {pocos}. Gradiente = {g} m/m ({p} %).", pocos=", ".join(nomes), g=fmt(r["gradiente"], 6), p=fmt(r["gradiente"] * 100, 3))
         feedback.pushInfo(resumo + " " + (_("Fluxo para {sentido}, da carga maior para a menor.", sentido=sentido) if azimute is not None else _("Sem sentido de fluxo.")))

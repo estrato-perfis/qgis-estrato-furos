@@ -52,29 +52,29 @@ class MapaPotenciometricoAlgorithm(Algoritmo):
         return _("Mapa potenciométrico (isolinhas, setas de fluxo e gradiente)")
 
     def initAlgorithm(self, config=None):  # noqa: N802
-        self.addParameter(QgsProcessingParameterFeatureSource(self.ENTRADA, _("Camada de poços (pontos)"), [QgsProcessing.TypeVectorPoint]))
+        self.addParameter(QgsProcessingParameterFeatureSource(self.ENTRADA, _("Camada de poços (pontos)"), [QgsProcessing.SourceType.TypeVectorPoint]))
         self.addParameter(QgsProcessingParameterField(
             self.CAMPO_CARGA, _("Campo da carga hidráulica (m), não o da profundidade da água"), parentLayerParameterName=self.ENTRADA,
-            type=QgsProcessingParameterField.Numeric, defaultValue="carga_hidraulica"))
+            type=QgsProcessingParameterField.DataType.Numeric, defaultValue="carga_hidraulica"))
         self.addParameter(QgsProcessingParameterField(
             self.CAMPO_NOME, _("Campo do nome do poço"), parentLayerParameterName=self.ENTRADA,
-            type=QgsProcessingParameterField.Any, defaultValue="nome", optional=True))
+            type=QgsProcessingParameterField.DataType.Any, defaultValue="nome", optional=True))
         self.addParameter(QgsProcessingParameterField(
             self.CAMPO_DATA, _("Campo da data da medição"), parentLayerParameterName=self.ENTRADA,
-            type=QgsProcessingParameterField.Any, defaultValue="data", optional=True))
+            type=QgsProcessingParameterField.DataType.Any, defaultValue="data", optional=True))
         self.addParameter(QgsProcessingParameterString(
             self.CAMPANHA, _("Campanha: uma data ou um período, como 13/03/2026 ou 13/03/2026 a 14/03/2026 (vazio: todas)"), optional=True))
         self.addParameter(QgsProcessingParameterNumber(
             self.EQUIDISTANCIA, _("Equidistância das isolinhas em metros (0 = automática)"),
-            type=QgsProcessingParameterNumber.Double, defaultValue=0.0, minValue=0.0))
+            type=QgsProcessingParameterNumber.Type.Double, defaultValue=0.0, minValue=0.0))
         self.addParameter(QgsProcessingParameterBoolean(self.SUAVIZAR, _("Arredondar as isolinhas (só o desenho)"), defaultValue=False))
         lado = QgsProcessingParameterNumber(
             self.LADO_MAXIMO, _("Não ligar poços a mais de tantos metros um do outro (0 = sem limite)"),
-            type=QgsProcessingParameterNumber.Double, defaultValue=0.0, minValue=0.0)
-        lado.setFlags(lado.flags() | QgsProcessingParameterDefinition.FlagAdvanced)
+            type=QgsProcessingParameterNumber.Type.Double, defaultValue=0.0, minValue=0.0)
+        lado.setFlags(lado.flags() | QgsProcessingParameterDefinition.Flag.FlagAdvanced)
         self.addParameter(lado)
-        self.addParameter(QgsProcessingParameterFeatureSink(self.ISOLINHAS, _("Isolinhas da carga hidráulica"), type=QgsProcessing.TypeVectorLine))
-        self.addParameter(QgsProcessingParameterFeatureSink(self.SETAS, _("Setas do fluxo"), type=QgsProcessing.TypeVectorLine, optional=True, createByDefault=True))
+        self.addParameter(QgsProcessingParameterFeatureSink(self.ISOLINHAS, _("Isolinhas da carga hidráulica"), type=QgsProcessing.SourceType.TypeVectorLine))
+        self.addParameter(QgsProcessingParameterFeatureSink(self.SETAS, _("Setas do fluxo"), type=QgsProcessing.SourceType.TypeVectorLine, optional=True, createByDefault=True))
         self.addOutput(QgsProcessingOutputNumber("GRADIENTE", _("Gradiente hidráulico médio (m/m)")))
         self.addOutput(QgsProcessingOutputNumber("AZIMUTE", _("Azimute do fluxo (graus)")))
         self.addOutput(QgsProcessingOutputString("SENTIDO", _("Sentido do fluxo")))
@@ -218,7 +218,7 @@ class MapaPotenciometricoAlgorithm(Algoritmo):
         linhas = pot.isolinhas(pontos, triangulos, valores)
 
         campos = self.campos_isolinhas()
-        sink, destino = self.parameterAsSink(parameters, self.ISOLINHAS, context, campos, QgsWkbTypes.LineString, crs)
+        sink, destino = self.parameterAsSink(parameters, self.ISOLINHAS, context, campos, QgsWkbTypes.Type.LineString, crs)
         if sink is None:
             raise QgsProcessingException(self.invalidSinkError(parameters, self.ISOLINHAS))
         suavizar = self.parameterAsBool(parameters, self.SUAVIZAR, context)
@@ -226,7 +226,7 @@ class MapaPotenciometricoAlgorithm(Algoritmo):
             f = QgsFeature(campos)
             f.setGeometry(QgsGeometry.fromPolylineXY([QgsPointXY(x, y) for x, y in (pot.suavizar(linha) if suavizar else linha)]))
             f.setAttributes([nivel, self.campanha])
-            sink.addFeature(f, QgsFeatureSink.FastInsert)
+            sink.addFeature(f, QgsFeatureSink.Flag.FastInsert)
         saida = {self.ISOLINHAS: destino, "POCOS": len(pontos)}
         estilos.aplicar_ao_abrir(context, destino, estilos.isolinhas(max(pot.casas_do_passo(passo), 1)),
                                  _("Isolinhas da carga hidráulica") + (f" ({self.campanha})" if self.campanha else ""))
@@ -269,7 +269,7 @@ class MapaPotenciometricoAlgorithm(Algoritmo):
             saida = {"GRADIENTE": 0.0, "AZIMUTE": None, "SENTIDO": _("sem fluxo (cargas iguais)"), "R2": None}
 
         campos = self.campos_setas()
-        sink, destino = self.parameterAsSink(parameters, self.SETAS, context, campos, QgsWkbTypes.LineString, crs)
+        sink, destino = self.parameterAsSink(parameters, self.SETAS, context, campos, QgsWkbTypes.Type.LineString, crs)
         if sink is None:
             return saida
         saida[self.SETAS] = destino
@@ -282,7 +282,7 @@ class MapaPotenciometricoAlgorithm(Algoritmo):
             vertices = fluxo.seta_do_fluxo([inicio] * 3, atributos[2], comprimento)
             f.setGeometry(QgsGeometry.fromPolylineXY([QgsPointXY(x, y) for x, y in vertices]))
             f.setAttributes(atributos)
-            sink.addFeature(f, QgsFeatureSink.FastInsert)
+            sink.addFeature(f, QgsFeatureSink.Flag.FastInsert)
 
         for s in pot.setas_locais(pontos, triangulos):
             gravar(s["centro"], s["lado"] * 0.35, ["local", s["gradiente"], s["azimute"], f"{_(s['cardeal'])} ({s['azimute']:.0f}°)", ", ".join(nomes[i] for i in s["triangulo"]), 3, None, self.campanha])

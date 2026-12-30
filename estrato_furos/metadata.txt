@@ -19,12 +19,24 @@ about=Para quem trabalha com sondagem, poços de monitoramento e hidrogeologia. 
     4) Boreholes along a section line: distance, offset, side and a simple drawing at true elevation, also as DXF.
     5) DXF export for CAD, with names, elevation, water level, head and contours on separate layers.
     One-click example with fictitious data. No extra dependencies. No data leaves your computer.
-version=1.0.0
+    -
+    ESPAÑOL. Para sondeos, pozos de monitoreo e hidrogeología. Está en la Caja de herramientas de Procesos, en el menú Complementos y en un botón de la barra. Interfaz en portugués, inglés y español.
+    1) Cargar sondeos y pozos desde CSV, Excel o LibreOffice (UTM o latitud y longitud) como puntos en SIRGAS 2000 / UTM y calcular la carga hidráulica, con avisos sobre la calidad de los datos. Cubre Brasil y zonas vecinas (husos UTM 18S a 25S y 18N a 22N).
+    2) Mapa potenciométrico: isolíneas de carga con su valor, sin extrapolar fuera de los pozos, una flecha de flujo en cada triángulo de pozos y el gradiente medio con R². Funciona con cualquier capa de puntos, en cualquier lugar.
+    3) Gradiente hidráulico con tres pozos, con la flecha del flujo.
+    4) Sondeos en la línea de la sección: distancia, desplazamiento, lado y un dibujo sencillo a la cota real, también en DXF.
+    5) DXF para CAD, con nombre, cota, nivel de agua, carga e isolíneas en capas separadas.
+    Ejemplo con datos ficticios en un clic. No hay que instalar nada más. Ningún dato sale de su computadora.
+version=1.0.1
 author=Estrato Perfis
 email=contato@estratoperfis.com.br
 
 hasProcessingProvider=yes
-changelog=1.0.0 (2026-12-29)
+changelog=1.0.1 (2026-12-29)
+    - Código ajustado à checagem de QGIS 4 (Qt6) da loja. Nenhuma função ou resultado mudou.
+    - Descrição da loja também em espanhol.
+    - EN: code updated for the QGIS 4 (Qt6) check; no change in features or results. Store description also in Spanish.
+    1.0.0 (2026-12-29)
     - Novo: mapa potenciométrico em um passo, com isolinhas, setas do fluxo e gradiente médio.
     - Novo: furos na linha da seção, com distância, afastamento e desenho (página e DXF).
     - Novo: DXF para CAD com os textos e as isolinhas.

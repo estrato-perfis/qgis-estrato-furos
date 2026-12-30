@@ -99,7 +99,7 @@ def fator_da_carga(campo_carga, crs_da_camada, feedback):
     if fator != 1:
         feedback.pushWarning(_("Pelo nome, o campo {campo} não está em metros (1 unidade = {fator} m). Converti a carga para metros.", campo=campo_carga, fator=f"{fator:g}"))
         return fator
-    if crs_da_camada.isValid() and 0.3 < QgsUnitTypes.fromUnitToUnitFactor(crs_da_camada.mapUnits(), QgsUnitTypes.DistanceMeters) < 0.31:
+    if crs_da_camada.isValid() and 0.3 < QgsUnitTypes.fromUnitToUnitFactor(crs_da_camada.mapUnits(), QgsUnitTypes.DistanceUnit.DistanceMeters) < 0.31:
         feedback.pushWarning(_("O mapa da camada está em pés. Li a carga do campo {campo} em metros: se ela também está em pés, o gradiente sai 3,28 vezes maior. Converta a carga ou ponha \"ft\" no fim do nome do campo.", campo=campo_carga))
     return 1.0
 
@@ -160,7 +160,7 @@ def campo_escolhido(algoritmo, parametros, nome, contexto, campos):
 
 def _serve_para_medir(crs):
     """Projetado, em metros, e que não seja o Mercator da web (que estica as distâncias: 13 % em Florianópolis)."""
-    if not crs.isValid() or crs.isGeographic() or crs.mapUnits() != QgsUnitTypes.DistanceMeters:
+    if not crs.isValid() or crs.isGeographic() or crs.mapUnits() != QgsUnitTypes.DistanceUnit.DistanceMeters:
         return False
     return "merc" not in [p.split("=")[-1] for p in crs.toProj().split() if p.startswith("+proj")]
 

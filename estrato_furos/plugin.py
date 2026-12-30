@@ -87,7 +87,7 @@ class EstratoFurosPlugin:
                 "ENTRADA": pocos["SAIDA"], "CAMPO_CARGA": "carga_hidraulica", "CAMPO_NOME": "nome", "CAMPO_DATA": "data",
                 "ISOLINHAS": "TEMPORARY_OUTPUT", "SETAS": "TEMPORARY_OUTPUT"})
         except Exception as erro:  # noqa: BLE001 (o erro vai para a barra de mensagens, em vez de uma janela de Python)
-            self.iface.messageBar().pushMessage(NOME, str(erro), Qgis.MessageLevel.Critical if hasattr(Qgis, "MessageLevel") else Qgis.Critical)
+            self.iface.messageBar().pushMessage(NOME, str(erro), Qgis.MessageLevel.Critical)
             return
         self.poe_no_alto(pocos["SAIDA"])
         self.iface.zoomToActiveLayer()

@@ -52,23 +52,23 @@ class FurosNaSecaoAlgorithm(Algoritmo):
         return _("Furos na linha da seção (distância, afastamento e desenho)")
 
     def initAlgorithm(self, config=None):  # noqa: N802
-        def campo_opcional(nome, rotulo, padrao, camada=self.ENTRADA, tipo=QgsProcessingParameterField.Numeric):
+        def campo_opcional(nome, rotulo, padrao, camada=self.ENTRADA, tipo=QgsProcessingParameterField.DataType.Numeric):
             self.addParameter(QgsProcessingParameterField(nome, rotulo, parentLayerParameterName=camada, type=tipo, defaultValue=padrao, optional=True))
-        self.addParameter(QgsProcessingParameterFeatureSource(self.ENTRADA, _("Camada de furos ou poços (pontos)"), [QgsProcessing.TypeVectorPoint]))
-        self.addParameter(QgsProcessingParameterFeatureSource(self.LINHA, _("Linha da seção (uma ou mais linhas)"), [QgsProcessing.TypeVectorLine]))
-        faixa = QgsProcessingParameterNumber(self.FAIXA, _("Afastamento máximo do furo até a linha, em metros"), type=QgsProcessingParameterNumber.Double, defaultValue=50.0, minValue=0.01)
+        self.addParameter(QgsProcessingParameterFeatureSource(self.ENTRADA, _("Camada de furos ou poços (pontos)"), [QgsProcessing.SourceType.TypeVectorPoint]))
+        self.addParameter(QgsProcessingParameterFeatureSource(self.LINHA, _("Linha da seção (uma ou mais linhas)"), [QgsProcessing.SourceType.TypeVectorLine]))
+        faixa = QgsProcessingParameterNumber(self.FAIXA, _("Afastamento máximo do furo até a linha, em metros"), type=QgsProcessingParameterNumber.Type.Double, defaultValue=50.0, minValue=0.01)
         self.addParameter(faixa)
-        campo_opcional(self.CAMPO_NOME, _("Campo do nome do furo"), "nome", tipo=QgsProcessingParameterField.Any)
+        campo_opcional(self.CAMPO_NOME, _("Campo do nome do furo"), "nome", tipo=QgsProcessingParameterField.DataType.Any)
         campo_opcional(self.CAMPO_COTA, _("Campo da cota da boca (m)"), "cota_boca")
         campo_opcional(self.CAMPO_PROF, _("Campo da profundidade do furo (m)"), "prof_total")
         campo_opcional(self.CAMPO_NA, _("Campo da profundidade do NA (m)"), "prof_na")
         campo_opcional(self.CAMPO_CARGA, _("Campo da cota do NA ou da carga (m), que vale mais que a profundidade"), "carga_hidraulica")
-        campo_opcional(self.CAMPO_SECAO, _("Campo do nome da seção, na camada da linha"), None, camada=self.LINHA, tipo=QgsProcessingParameterField.Any)
-        exagero = QgsProcessingParameterNumber(self.EXAGERO, _("Exagero vertical do desenho (0 = automático)"), type=QgsProcessingParameterNumber.Double, defaultValue=0.0, minValue=0.0, maxValue=100.0)
-        exagero.setFlags(exagero.flags() | QgsProcessingParameterDefinition.FlagAdvanced)
+        campo_opcional(self.CAMPO_SECAO, _("Campo do nome da seção, na camada da linha"), None, camada=self.LINHA, tipo=QgsProcessingParameterField.DataType.Any)
+        exagero = QgsProcessingParameterNumber(self.EXAGERO, _("Exagero vertical do desenho (0 = automático)"), type=QgsProcessingParameterNumber.Type.Double, defaultValue=0.0, minValue=0.0, maxValue=100.0)
+        exagero.setFlags(exagero.flags() | QgsProcessingParameterDefinition.Flag.FlagAdvanced)
         self.addParameter(exagero)
-        self.addParameter(QgsProcessingParameterFeatureSink(self.SAIDA, _("Furos da seção"), type=QgsProcessing.TypeVectorPoint))
-        self.addParameter(QgsProcessingParameterFeatureSink(self.PROJECOES, _("Projeção dos furos na linha"), type=QgsProcessing.TypeVectorLine, optional=True, createByDefault=True))
+        self.addParameter(QgsProcessingParameterFeatureSink(self.SAIDA, _("Furos da seção"), type=QgsProcessing.SourceType.TypeVectorPoint))
+        self.addParameter(QgsProcessingParameterFeatureSink(self.PROJECOES, _("Projeção dos furos na linha"), type=QgsProcessing.SourceType.TypeVectorLine, optional=True, createByDefault=True))
         self.addParameter(QgsProcessingParameterFileDestination(self.HTML, _("Desenho e tabela (página HTML)"), fileFilter="HTML (*.html)", optional=True, createByDefault=True))
         self.addParameter(QgsProcessingParameterFileDestination(self.DXF, _("Seção em DXF para CAD"), fileFilter="DXF (*.dxf)", optional=True, createByDefault=False))
 
@@ -128,13 +128,13 @@ class FurosNaSecaoAlgorithm(Algoritmo):
             avisos.append(_("Todas as cotas são 0,00: o desenho mostra profundidade, não cota. Os topos saem no mesmo nível."))
 
         campos = self.campos()
-        sink, destino = self.parameterAsSink(parameters, self.SAIDA, context, campos, QgsWkbTypes.Point, crs)
+        sink, destino = self.parameterAsSink(parameters, self.SAIDA, context, campos, QgsWkbTypes.Type.Point, crs)
         if sink is None:
             raise QgsProcessingException(self.invalidSinkError(parameters, self.SAIDA))
         campos_proj = QgsFields()
         for nome, tipo in (("secao", TEXTO), ("furo", TEXTO), ("afastamento", DECIMAL)):
             campos_proj.append(campo(nome, tipo))
-        proj, destino_proj = self.parameterAsSink(parameters, self.PROJECOES, context, campos_proj, QgsWkbTypes.LineString, crs)
+        proj, destino_proj = self.parameterAsSink(parameters, self.PROJECOES, context, campos_proj, QgsWkbTypes.Type.LineString, crs)
 
         blocos, total, desenhos = [], 0, []
         for nome_secao, vertices in linhas:
@@ -180,12 +180,12 @@ class FurosNaSecaoAlgorithm(Algoritmo):
                 g = QgsFeature(campos)
                 g.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(f["x"], f["y"])))
                 g.setAttributes([nome_secao, f["nome"], round(f["distancia"], 3), round(f["afastamento"], 3), lado, f["topo"], f["prof"], f["na"], cota_na, nota])
-                sink.addFeature(g, QgsFeatureSink.FastInsert)
+                sink.addFeature(g, QgsFeatureSink.Flag.FastInsert)
                 if proj is not None and f["afastamento"] > 0.005:
                     g = QgsFeature(campos_proj)
                     g.setGeometry(QgsGeometry.fromPolylineXY([QgsPointXY(f["x"], f["y"]), QgsPointXY(*f["pe"])]))
                     g.setAttributes([nome_secao, f["nome"], round(f["afastamento"], 3)])
-                    proj.addFeature(g, QgsFeatureSink.FastInsert)
+                    proj.addFeature(g, QgsFeatureSink.Flag.FastInsert)
 
                 def escrito(v, casas=2):
                     return "—" if v is None else fmt(v, casas)

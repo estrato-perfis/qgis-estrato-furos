@@ -4,7 +4,7 @@ title: "Estrato: furos e poços (plugin do QGIS)"
 type: software
 authors:
   - name: "Estrato Perfis"
-version: "1.0.0"
+version: "1.0.1"
 license: GPL-2.0-or-later
 repository-code: "https://github.com/estrato-perfis/qgis-estrato-furos"
 url: "https://estratoperfis.com.br"

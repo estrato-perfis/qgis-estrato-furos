@@ -44,19 +44,19 @@ class ExportarDxfAlgorithm(Algoritmo):
         return _("Exportar furos e isolinhas para DXF (CAD)")
 
     def initAlgorithm(self, config=None):  # noqa: N802
-        self.addParameter(QgsProcessingParameterFeatureSource(self.ENTRADA, _("Camada de furos ou poços (pontos)"), [QgsProcessing.TypeVectorPoint]))
+        self.addParameter(QgsProcessingParameterFeatureSource(self.ENTRADA, _("Camada de furos ou poços (pontos)"), [QgsProcessing.SourceType.TypeVectorPoint]))
         self.addParameter(QgsProcessingParameterField(
-            self.CAMPO_NOME, _("Campo do nome do furo"), parentLayerParameterName=self.ENTRADA, type=QgsProcessingParameterField.Any, defaultValue="nome", optional=True))
+            self.CAMPO_NOME, _("Campo do nome do furo"), parentLayerParameterName=self.ENTRADA, type=QgsProcessingParameterField.DataType.Any, defaultValue="nome", optional=True))
         self.addParameter(QgsProcessingParameterField(
             self.CAMPOS, _("Outros textos ao lado do furo (vazio: cota, NA, carga e profundidade)"), parentLayerParameterName=self.ENTRADA,
-            type=QgsProcessingParameterField.Any, allowMultiple=True, optional=True))
+            type=QgsProcessingParameterField.DataType.Any, allowMultiple=True, optional=True))
         self.addParameter(QgsProcessingParameterMultipleLayers(
-            self.LINHAS, _("Camadas de linha para levar junto (isolinhas, setas, seção)"), QgsProcessing.TypeVectorLine, optional=True))
+            self.LINHAS, _("Camadas de linha para levar junto (isolinhas, setas, seção)"), QgsProcessing.SourceType.TypeVectorLine, optional=True))
         self.addParameter(QgsProcessingParameterNumber(
-            self.ALTURA, _("Altura do texto em metros do terreno (0 = automática; 2 m em escala 1:1000 dá 2 mm)"), type=QgsProcessingParameterNumber.Double, defaultValue=0.0, minValue=0.0))
+            self.ALTURA, _("Altura do texto em metros do terreno (0 = automática; 2 m em escala 1:1000 dá 2 mm)"), type=QgsProcessingParameterNumber.Type.Double, defaultValue=0.0, minValue=0.0))
         self.addParameter(QgsProcessingParameterBoolean(self.COTA_Z, _("Pôr a cota da boca no Z do ponto"), defaultValue=False))
         self.addParameter(QgsProcessingParameterField(
-            self.CAMPO_COTA, _("Campo da cota, para o Z"), parentLayerParameterName=self.ENTRADA, type=QgsProcessingParameterField.Numeric, defaultValue="cota_boca", optional=True))
+            self.CAMPO_COTA, _("Campo da cota, para o Z"), parentLayerParameterName=self.ENTRADA, type=QgsProcessingParameterField.DataType.Numeric, defaultValue="cota_boca", optional=True))
         self.addParameter(QgsProcessingParameterFileDestination(self.SAIDA, _("Arquivo DXF"), fileFilter="DXF (*.dxf)"))
 
     @staticmethod
